@@ -31,11 +31,26 @@ Rules:
    edit_file(file_path, old_string, new_string), ls(path).
 """
 
+SHORT_TODO_PROMPT = (
+    "Use write_todos to keep a short plan. "
+    "Mark an item completed only after its work is done."
+)
+SHORT_TODO_DESC = (
+    "Create or update the task list. Pass todos: a list of {content, status} "
+    "where status is pending, in_progress or completed. Keep 3-5 short items."
+)
+
 agent = create_deep_agent(
     model=model,
     system_prompt=SYSTEM_PROMPT,
     tools=[web_search, fetch_page],
-    middleware=[TodoListMiddleware(), ToolCallRepairMiddleware()],
+    middleware=[
+        TodoListMiddleware(
+            system_prompt=SHORT_TODO_PROMPT,
+            tool_description=SHORT_TODO_DESC,
+        ),
+        ToolCallRepairMiddleware(),
+    ],
     backend=backend,
 )
 

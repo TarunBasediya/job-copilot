@@ -17,7 +17,11 @@ except ImportError:
 # Groq free tier mein 8K tokens/minute ki limit hai. Deep agent ke built-in
 # tools ke schemas har request ke saath jaate hain, isliye jo tools hamare
 # project mein kaam ke nahi, unhe model se chhupa dete hain.
-GROQ_EXCLUDED_TOOLS = frozenset({"grep", "glob", "delete"})
+GROQ_EXCLUDED_TOOLS = frozenset({
+    "grep", "glob", "delete",      # pehle se
+    "ls", "read_file", "edit_file",  # is script mein sirf write_file chahiye
+    "task",                          # subagents Topic 5 mein aayenge
+})
 
 
 def get_model(temperature: float = 0.3, timeout: int = 300):
