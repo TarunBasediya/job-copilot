@@ -7,6 +7,7 @@ from langchain.agents.middleware import TodoListMiddleware
 from inspect_utils import show_tool_calls, show_todo_history
 from llm import get_model
 from research_tools import web_search, fetch_page
+from tool_repair import ToolCallRepairMiddleware
 
 model = get_model()
 
@@ -25,13 +26,16 @@ Rules:
    Overview, Products, Recent News, Sources.
 5. Under Sources, list every URL you actually used.
 6. Finish with a 3-line summary.
+7. File tool parameters (use these exact names):
+   write_file(file_path, content), read_file(file_path),
+   edit_file(file_path, old_string, new_string), ls(path).
 """
 
 agent = create_deep_agent(
     model=model,
     system_prompt=SYSTEM_PROMPT,
     tools=[web_search, fetch_page],
-    middleware=[TodoListMiddleware()],
+    middleware=[TodoListMiddleware(), ToolCallRepairMiddleware()],
     backend=backend,
 )
 
