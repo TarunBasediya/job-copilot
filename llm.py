@@ -38,12 +38,12 @@ def get_model(temperature: float = 0.3, timeout: int = 300):
         # Requesty ek gateway hai jo OpenAI jaisi API deta hai, isliye
         # ChatOpenAI use karte hain, bas base_url badalna padta hai.
         return ChatOpenAI(
-            model=os.getenv("REQUESTY_MODEL", "nvidia/nemotron-3-ultra-550b-a55b"),
+            model=os.getenv("REQUESTY_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b"),
             base_url="https://router.requesty.ai/v1",
             api_key=os.getenv("REQUESTY_API_KEY"),
             temperature=temperature,
             timeout=timeout,
-            max_retries=3,
+            max_retries=8,
         )
 
     if provider == "groq":

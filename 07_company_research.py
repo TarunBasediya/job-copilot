@@ -33,7 +33,10 @@ Rules:
 
 SHORT_TODO_PROMPT = (
     "Use write_todos to keep a short plan. "
-    "Mark an item completed only after its work is done."
+    "Mark an item completed only after its work is done. "
+    "Before your final answer, call write_todos once more so every item is completed. "
+    "Then write the final answer as a separate message. "
+    "Never put instructions to yourself in the final answer."
 )
 SHORT_TODO_DESC = (
     "Create or update the task list. Pass todos: a list of {content, status} "

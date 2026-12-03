@@ -15,7 +15,11 @@ def show_tool_calls(result):
     print("=== TOOL CALLS IN ORDER ===")
     for m in result["messages"]:
         for tc in getattr(m, "tool_calls", None) or []:
-            print("-", tc["name"])
+            args = tc["args"]
+            if tc["name"] in ("web_search", "fetch_page"):
+                print("-", tc["name"], "->", args.get("query") or args.get("url"))
+            else:
+                print("-", tc["name"])
 
 
 def show_todo_history(result):
