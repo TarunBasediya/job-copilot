@@ -8,6 +8,10 @@ from inspect_utils import show_tool_calls, show_todo_history
 from llm import get_model
 from research_tools import web_search, fetch_page
 from tool_repair import ToolCallRepairMiddleware
+from datetime import date
+
+from research_tools import web_search, fetch_page, reset_state, fetched_urls, seen_urls
+from url_check import check_urls
 
 model = get_model()
 
@@ -30,6 +34,13 @@ Rules:
    write_file(file_path, content), read_file(file_path),
    edit_file(file_path, old_string, new_string), ls(path).
 """
+
+SYSTEM_PROMPT += (
+    f"\nToday's date is {date.today().isoformat()}. "
+    "Only list items from the last 12 months under Recent News, and only use dates "
+    "that appear in the tool results. If a date is not shown, write the item without a date.\n"
+)
+reset_state()
 
 SHORT_TODO_PROMPT = (
     "Use write_todos to keep a short plan. "
@@ -71,3 +82,9 @@ print(brief.read_text(encoding="utf-8") if brief.exists() else "(file not create
 
 print("\n=== FINAL ANSWER ===")
 print(result["messages"][-1].content)
+
+print("\n=== URL CHECK (done by code, not by the model) ===")
+brief_text = brief.read_text(encoding="utf-8") if brief.exists() else ""
+for status, url in check_urls(brief_text, fetched_urls(), seen_urls()):
+    print(f"[{status}] {url}")
+print("fetched by tool:", fetched_urls())
