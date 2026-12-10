@@ -1,7 +1,8 @@
 from pathlib import Path
 
 from deepagents import create_deep_agent
-from llm import get_model
+from job_copilot.llm import get_model
+from job_copilot.config import DATA_DIR
 
 model = get_model()
 
@@ -10,7 +11,7 @@ agent = create_deep_agent(
     system_prompt="You are a career assistant that helps analyse job descriptions."
 )
 
-jd_text = Path("sample_jd.txt").read_text(encoding="utf-8")
+jd_text = (DATA_DIR / "sample_jd.txt").read_text(encoding="utf-8")
 
 task = f"""
 Here is a job description:

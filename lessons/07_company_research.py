@@ -4,18 +4,18 @@ from deepagents import create_deep_agent
 from deepagents.backends import FilesystemBackend
 from langchain.agents.middleware import TodoListMiddleware
 
-from inspect_utils import show_tool_calls, show_todo_history
-from llm import get_model
-from research_tools import web_search, fetch_page
-from tool_repair import ToolCallRepairMiddleware
+from job_copilot.utils.debug import show_tool_calls, show_todo_history
+from job_copilot.llm import get_model
+from job_copilot.config import OUTPUT_DIR
+from job_copilot.tools.research import web_search, fetch_page
+from job_copilot.middleware.tool_repair import ToolCallRepairMiddleware
 from datetime import date
 
-from research_tools import web_search, fetch_page, reset_state, fetched_urls, seen_urls
-from url_check import check_urls
+from job_copilot.tools.research import web_search, fetch_page, reset_state, fetched_urls, seen_urls
+from job_copilot.utils.url_check import check_urls
 
 model = get_model()
 
-OUTPUT_DIR = Path("agent_output")
 OUTPUT_DIR.mkdir(exist_ok=True)
 backend = FilesystemBackend(root_dir=OUTPUT_DIR.resolve(), virtual_mode=True)
 

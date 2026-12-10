@@ -1,7 +1,8 @@
-﻿venv/
+venv/
+.venv/
 .env
 __pycache__/
 *.pyc
-
-
+outputs/
 agent_output/
+.vscode/

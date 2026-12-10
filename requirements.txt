@@ -1,0 +1,9 @@
+deepagents
+langchain
+langchain-openai
+langchain-groq
+langchain-ollama
+python-dotenv
+httpx
+beautifulsoup4
+ddgs

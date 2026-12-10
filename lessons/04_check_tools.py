@@ -1,5 +1,5 @@
 from deepagents import create_deep_agent
-from llm import get_model
+from job_copilot.llm import get_model
 
 model = get_model()
 agent = create_deep_agent(model=model, system_prompt="You are a helpful assistant.")

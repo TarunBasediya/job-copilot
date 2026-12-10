@@ -8,7 +8,7 @@ import httpx
 from ddgs import DDGS
 from langchain_core.tools import tool
 
-import research_tools as rt
+import job_copilot.tools.research as rt
 
 
 def make_research_tools(max_searches: int = 2, max_fetches: int = 2):

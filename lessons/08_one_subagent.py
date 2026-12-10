@@ -4,13 +4,13 @@ from pathlib import Path
 from deepagents import create_deep_agent
 from deepagents.backends import FilesystemBackend
 
-import research_tools as rt
-from llm import get_model
-from research_tools import web_search, fetch_page, reset_state, fetched_urls, seen_urls
+import job_copilot.tools.research as rt
+from job_copilot.llm import get_model
+from job_copilot.config import OUTPUT_DIR
+from job_copilot.tools.research import web_search, fetch_page, reset_state, fetched_urls, seen_urls
 
 model = get_model()
 
-OUTPUT_DIR = Path("agent_output")
 OUTPUT_DIR.mkdir(exist_ok=True)
 backend = FilesystemBackend(root_dir=OUTPUT_DIR.resolve(), virtual_mode=True)
 

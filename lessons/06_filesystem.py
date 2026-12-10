@@ -3,14 +3,14 @@ from pathlib import Path
 from deepagents import create_deep_agent
 from deepagents.backends import FilesystemBackend
 from langchain.agents.middleware import TodoListMiddleware
-from llm import get_model
+from job_copilot.llm import get_model
+from job_copilot.config import DATA_DIR, OUTPUT_DIR
 
-from inspect_utils import show_tool_calls, show_todo_history
+from job_copilot.utils.debug import show_tool_calls, show_todo_history
 
 model = get_model()
 
 # Agent ka apna sandboxed folder: yahi uska "root" (/) hoga
-OUTPUT_DIR = Path("agent_output")
 OUTPUT_DIR.mkdir(exist_ok=True)
 
 backend = FilesystemBackend(root_dir=OUTPUT_DIR.resolve(), virtual_mode=True)
@@ -37,7 +37,7 @@ agent = create_deep_agent(
     backend=backend,
 )
 
-jd_text = Path("sample_jd.txt").read_text(encoding="utf-8")
+jd_text = (DATA_DIR / "sample_jd.txt").read_text(encoding="utf-8")
 
 task = f"""
 Here is a job description:

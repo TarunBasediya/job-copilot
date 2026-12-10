@@ -2,9 +2,10 @@ from pathlib import Path
 
 from deepagents import create_deep_agent
 from langchain.agents.middleware import TodoListMiddleware
-from llm import get_model
+from job_copilot.llm import get_model
+from job_copilot.config import DATA_DIR
 
-from inspect_utils import show_tool_calls, show_todo_history, show_state
+from job_copilot.utils.debug import show_tool_calls, show_todo_history, show_state
 
 model = get_model()
 
@@ -27,7 +28,7 @@ agent = create_deep_agent(
     middleware=[TodoListMiddleware()],  # yeh line write_todos tool jodti hai
 )
 
-jd_text = Path("sample_jd.txt").read_text(encoding="utf-8")
+jd_text = (DATA_DIR / "sample_jd.txt").read_text(encoding="utf-8")
 
 task = f"""
 Here is a job description:
