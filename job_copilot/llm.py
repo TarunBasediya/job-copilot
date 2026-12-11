@@ -5,7 +5,9 @@ LLM_PROVIDER=ollama -> local Ollama (OLLAMA_MODEL, default gpt-oss:20b)
 Unset: Groq if GROQ_API_KEY is set, otherwise local Ollama.
 """
 import os
+import time
 
+import httpx
 from deepagents import HarnessProfile, register_harness_profile
 
 from job_copilot import config  # noqa: F401  (.env yahin load hota hai)
@@ -18,6 +20,30 @@ GROQ_EXCLUDED_TOOLS = frozenset({
     "ls", "read_file", "edit_file",  # is script mein sirf write_file chahiye
     "task",                          # subagents Topic 5 mein aayenge
 })
+
+
+class _Retry403Transport(httpx.HTTPTransport):
+    """Requesty kabhi-kabhi upstream provider ka random 403 {"origin":"provider"}
+    forward kar deta hai (same request dobara bhejne par chal jaata hai).
+    OpenAI client 403 retry nahi karta, isliye yahan retry karte hain.
+    Concurrent-requests 429 ko bhi yahin lambe backoff ke saath retry karte hain."""
+
+    def handle_request(self, request):
+        # 403 provider: chhota wait. 429 "concurrent requests": parallel subagents
+        # ki wajah se aata hai, dusre requests khatam hone tak lamba wait.
+        for attempt in range(20):
+            response = super().handle_request(request)
+            if response.status_code not in (403, 429):
+                return response
+            response.read()
+            body = response.content
+            is_403 = response.status_code == 403 and b'"origin":"provider"' in body
+            is_429 = response.status_code == 429 and b"concurrent requests" in body
+            if not (is_403 or is_429) or attempt == 19:
+                return response
+            response.close()
+            time.sleep(min(2 + attempt * 2, 15) if is_429 else 1 + min(attempt, 4))
+        return response
 
 
 def get_model(temperature: float = 0.3, timeout: int = 300):
@@ -40,6 +66,7 @@ def get_model(temperature: float = 0.3, timeout: int = 300):
             temperature=temperature,
             timeout=timeout,
             max_retries=8,
+            http_client=httpx.Client(transport=_Retry403Transport(), timeout=timeout),
         )
 
     if provider == "groq":

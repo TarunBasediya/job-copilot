@@ -15,10 +15,9 @@ result = agent.invoke(
             {
                 "role":"user",
                 "content":(
-                     "Make a 3-step plan to learn React hooks. "
+                    "Make a 3-step plan to learn React hooks. "
                     "Save the plan in a file called plan.md, "
                     "then tell me what you saved."
-                    ,
                 )
             }
         ]
